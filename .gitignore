@@ -1,0 +1,26 @@
+﻿# Large supplementary files
+input/supplementary/original_study/bulk_expression_with_stats.csv
+input/supplementary/original_study/41467_2022_28120_MOESM7_ESM.xlsx
+
+# Temporary and system files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.Rproj
+*.tmp
+*.log
+Thumbs.db
+.DS_Store
+
+# Large supplementary source files (obtain from cited publication)
+input/supplementary/original_study/bulk_expression_with_stats.csv
+input/supplementary/original_study/41467_2022_28120_MOESM7_ESM.xlsx
+
+# Local R and temporary files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+*.tmp
+*.log

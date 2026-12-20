@@ -1,0 +1,111 @@
+
+
+====================================
+FILE: 41467_2022_28120_MOESM10_ESM.xlsx 
+====================================
+
+--- SHEET: myeloid cell subcluster ---
+Dimensions: 702 rows x 10 columns
+Column names:
+ [1] "Supplementary Data 7. Marker genes of myeloid cell subclusters in the merged immune cell data from thyroid tissues and PMBCs"
+ [2] "...2"                                                                                                                        
+ [3] "...3"                                                                                                                        
+ [4] "...4"                                                                                                                        
+ [5] "...5"                                                                                                                        
+ [6] "...6"                                                                                                                        
+ [7] "...7"                                                                                                                        
+ [8] "...8"                                                                                                                        
+ [9] "...9"                                                                                                                        
+[10] "...10"                                                                                                                       
+
+First 4 rows:
+# A tibble: 4 × 10
+  Supplementary Data 7. …¹ ...2  ...3  ...4  ...5  ...6  ...7  ...8  ...9  ...10
+  <chr>                    <chr> <chr> <chr> <chr> <chr> <chr> <chr> <chr> <chr>
+1 ( Hypothesis tests for … <NA>  <NA>  <NA>  <NA>  <NA>  <NA>  <NA>  <NA>  <NA> 
+2 gene_id                  gene… cell… mark… mean… frac… spec… pseu… mark… mark…
+3 FCGR3A                   FCGR… M1    0.68… 12.0… 0.96… 0.71… 0.80… 0     0    
+4 CDKN1C                   CDKN… M1    0.66… 3.37… 0.82… 0.80… 0.69… 0     0    
+# ℹ abbreviated name:
+#   ¹​`Supplementary Data 7. Marker genes of myeloid cell subclusters in the merged immune cell data from thyroid tissues and PMBCs`
+
+
+====================================
+FILE: 41467_2022_28120_MOESM11_ESM.xlsx 
+====================================
+
+--- SHEET: M4 VS M7 ---
+Dimensions: 6587 rows x 6 columns
+Column names:
+[1] "Supplementary Data 8. Differentially expressed genes of M4 vs. M7 and M5 vs. M6 (M4 vs. M7)"
+[2] "...2"                                                                                       
+[3] "...3"                                                                                       
+[4] "...4"                                                                                       
+[5] "...5"                                                                                       
+[6] "...6"                                                                                       
+
+First 4 rows:
+# A tibble: 4 × 6
+  Supplementary Data 8. Differentially expressed…¹ ...2  ...3  ...4  ...5  ...6 
+  <chr>                                            <chr> <chr> <chr> <chr> <chr>
+1 ( Hypothesis tests for linear mixed effect mode… <NA>  <NA>  <NA>  <NA>  <NA> 
+2 <NA>                                             <NA>  <NA>  <NA>  <NA>  <NA> 
+3 gene_id                                          p_val avg_… pct.1 pct.2 q-va…
+4 IL1B                                             3.95… -2.4… 0.20… 0.77… 1.01…
+# ℹ abbreviated name:
+#   ¹​`Supplementary Data 8. Differentially expressed genes of M4 vs. M7 and M5 vs. M6 (M4 vs. M7)`
+
+--- SHEET: M5 VS M6 ---
+Dimensions: 6426 rows x 6 columns
+Column names:
+[1] "Supplementary Data 8. Differentially expressed genes and p values of M4 vs. M7 and M5 vs. M6 (M5 vs. M6)"
+[2] "...2"                                                                                                    
+[3] "...3"                                                                                                    
+[4] "...4"                                                                                                    
+[5] "...5"                                                                                                    
+[6] "...6"                                                                                                    
+
+First 4 rows:
+# A tibble: 4 × 6
+  Supplementary Data 8. Differentially expressed…¹ ...2  ...3  ...4  ...5  ...6 
+  <chr>                                            <chr> <chr> <chr> <chr> <chr>
+1 ( Hypothesis tests for linear mixed effect mode… <NA>  <NA>  <NA>  <NA>  <NA> 
+2 <NA>                                             <NA>  <NA>  <NA>  <NA>  <NA> 
+3 gene_id                                          p_val avg_… pct.1 pct.2 q-va…
+4 IER3                                             1.39… -2.0… 0.10… 0.48… 3.56…
+# ℹ abbreviated name:
+#   ¹​`Supplementary Data 8. Differentially expressed genes and p values of M4 vs. M7 and M5 vs. M6 (M5 vs. M6)`
+
+
+====================================
+FILE: 41467_2022_28120_MOESM5_ESM.xlsx 
+====================================
+
+--- SHEET: Sheet1 ---
+Dimensions: 703 rows x 7 columns
+Column names:
+[1] "Supplementary Data 2. Marker genes of subclusters of stromal cells in thyroid tissues of HT patients"
+[2] "...2"                                                                                                
+[3] "...3"                                                                                                
+[4] "...4"                                                                                                
+[5] "...5"                                                                                                
+[6] "...6"                                                                                                
+[7] "...7"                                                                                                
+
+First 4 rows:
+# A tibble: 4 × 7
+  Supplementary Data 2. Marker genes of su…¹ ...2  ...3  ...4  ...5  ...6  ...7 
+  <chr>                                      <chr> <chr> <chr> <chr> <chr> <chr>
+1 ( Hypothesis tests for linear mixed effec… <NA>  <NA>  <NA>  <NA>  <NA>  <NA> 
+2 <NA>                                       <NA>  <NA>  <NA>  <NA>  <NA>  <NA> 
+3 gene_id                                    Group avg_… pct.… pct.… pval  qval 
+4 CA4                                        EC1   2.11… 0.70… 8.30… 0     0    
+# ℹ abbreviated name:
+#   ¹​`Supplementary Data 2. Marker genes of subclusters of stromal cells in thyroid tissues of HT patients`
+
+
+====================================
+FILE: 41467_2022_28120_MOESM6_ESM.xlsx 
+====================================
+
+--- SHEET: CellPhoneDB.pvalues ---

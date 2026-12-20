@@ -1,0 +1,15 @@
+Place a validated GMT file here and name it immune_signatures.gmt.
+
+GMT format: one gene set per line, tab-separated:
+CELL_TYPE<TAB>source_or_description<TAB>GENE1<TAB>GENE2<TAB>...
+
+For the proposed 28-cell analysis, use the marker-gene supplementary material from:
+Charoentong et al., Cell Reports (2017), DOI: 10.1016/j.celrep.2016.12.019.
+The commonly used Charoentong collection contains 782 markers across 28 immune
+subpopulations. Do not substitute invented or one-gene signatures.
+
+A useful description of the 28 populations and their source is available in:
+https://pmc.ncbi.nlm.nih.gov/articles/PMC9289132/
+
+The pipeline checks gene-set size and overlap with the expression matrix.
+It will stop (rather than silently skip) if the GMT file is absent or invalid.

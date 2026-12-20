@@ -1,0 +1,13 @@
+project:
+  name: "Hashimoto PANoptosis Secondary Analysis"
+  organism: "Homo sapiens"
+
+input:
+  expression_file: "input/supplementary/original_study/bulk_expression_with_stats.csv"
+  immune_scores_file: "input/supplementary/immune_scores_with_metadata.csv"
+
+signatures:
+  panoptosis_file: "signatures/panoptosis_candidates.txt"
+
+output:
+  directory: "results/secondary_analysis"

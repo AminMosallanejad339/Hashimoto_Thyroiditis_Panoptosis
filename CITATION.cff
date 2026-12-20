@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as follows."
+authors:
+  - family-names: "Mosallanejad"
+    given-names: "Amin"
+title: "Hashimoto Thyroiditis and PANoptosis: Secondary Bioinformatics Analysis"
+type: software
+abstract: "A reproducible secondary analysis of publicly available Hashimoto thyroiditis transcriptomic supplementary data and immune scores."
+repository-code: "https://github.com/AminMosallanejad339"
