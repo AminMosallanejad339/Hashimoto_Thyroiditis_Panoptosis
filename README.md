@@ -1,5 +1,7 @@
 # Secondary Analysis of Bulk RNA-seq and PANoptosis Candidate Genes in Hashimoto Thyroiditis
 
+![PANoptosis candidate genes](PANoptosis_candidate_genes.png)
+
 ## 1. Project Overview
 
 This project presents a secondary analysis of published thyroid bulk RNA-seq results and immune-score data related to Hashimoto thyroiditis (HT).
@@ -272,3 +274,4 @@ Known issues:
 - TT98N group assignment unresolved (see report §4.4)
 - Direction of original DE contrast pending verification
 - Sensitivity analysis excluding TT98N not yet performed
+
