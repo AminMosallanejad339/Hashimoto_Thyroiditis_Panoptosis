@@ -1,12 +1,18 @@
-# Secondary Analysis of Bulk RNA-seq and PANoptosis Candidate Genes in Hashimoto Thyroiditis
+# Secondary Analysis of Bulk RNA-seq Data and PANoptosis Candidate Genes in Hashimoto Thyroiditis
 
-![PANoptosis candidate genes](PANoptosis_candidate_genes.png)
+**Final Project Report**
 
-## 1. Project Overview
+**Project:** Hashimoto PANoptosis Pipeline
+**Organism:** Homo sapiens
+**Disease:** Hashimoto Thyroiditis (HT)
+**Analysis type:** Secondary analysis of published bulk RNA-seq and immune-score data
+**Pipeline execution date:** December 20, 2026
 
-This project presents a secondary analysis of published thyroid bulk RNA-seq results and immune-score data related to Hashimoto thyroiditis (HT).
+## 1. Executive Summary
 
-The main focus is to investigate immune-score differences between HT and non-HT samples and to examine five selected PANoptosis-related candidate genes:
+Hashimoto thyroiditis (HT) is an autoimmune disease characterized by immune-mediated inflammation and destruction of thyroid tissue.
+
+This project investigates published bulk thyroid transcriptomic results and immune-score data to identify immune-related patterns associated with HT and prioritize five PANoptosis-related candidate genes:
 
 - AIM2
 - ZBP1
@@ -14,264 +20,389 @@ The main focus is to investigate immune-score differences between HT and non-HT 
 - MLKL
 - FAS
 
-The project uses published supplementary datasets and statistical results. It does not represent an independent reprocessing of raw FASTQ files.
+The project is a secondary analysis of published supplementary datasets and does not represent an independent reprocessing of raw FASTQ files.
+
+The immune-score analysis included 66 samples, consisting of 16 HT samples and 50 non-HT controls.
+
+The anti-score distribution differed significantly between groups (Wilcoxon p = 7.419 × 10⁻⁶; BH-adjusted p = 1.4838 × 10⁻⁵). In contrast, the pro-score showed no statistically significant difference (p = 0.9821; adjusted p = 0.9821).
+
+A moderate negative correlation was observed between anti-score and pro-score (Spearman rho = -0.39117, p = 0.001262).
+
+All five selected PANoptosis-related candidate genes had positive reported log2 fold-change values and q-values below 0.05 in the published differential-expression table.
+
+The reproducible R pipeline was successfully executed on December 20, 2026. Published expression statistics were reused, and DESeq2 was not applied to the supplementary expression table.
 
 ## 2. Background
 
-### Hashimoto Thyroiditis
+### 2.1 Hashimoto Thyroiditis
 
-Hashimoto thyroiditis is an autoimmune disease characterized by immune-mediated inflammation of the thyroid gland. Immune-cell infiltration and inflammatory processes can contribute to thyroid tissue damage and impaired thyroid function.
+Hashimoto thyroiditis is an autoimmune disorder in which immune-mediated inflammation damages thyroid tissue and may impair thyroid function.
 
-### PANoptosis
+Bulk RNA sequencing measures transcript abundance across a tissue sample containing multiple cell populations.
 
-PANoptosis is an inflammatory regulated-cell-death framework involving interconnected molecular features of:
+Consequently, observed expression differences may reflect:
 
-- Pyroptosis
-- Apoptosis
-- Necroptosis
+- Changes in cell-type composition.
+- Changes in gene expression within individual cells.
+- A combination of both processes.
 
-PANoptosis-related genes are of interest because they may connect inflammatory signaling with regulated cell death.
+### 2.2 PANoptosis
 
-However, differential gene expression alone does not demonstrate that PANoptosis is functionally activated.
+PANoptosis is an inflammatory regulated-cell-death framework involving interconnected molecular features of three major cell-death pathways:
 
-### Bulk RNA-seq
+1. Pyroptosis
+2. Apoptosis
+3. Necroptosis
 
-Bulk RNA sequencing measures transcript abundance across a tissue sample containing multiple cell types. Consequently, observed expression differences may reflect changes in cell composition, gene regulation within cells, or both.
+PANoptosis is not simply the sum of three independent pathways. It involves molecular interactions and coordinated cell-death mechanisms.
+
+Differential expression of PANoptosis-related genes does not independently demonstrate PANoptosis activation. Functional and protein-level evidence is required for mechanistic conclusions.
+
+### 2.3 Differential Expression Statistics
+
+The log2 fold change (log2FC) represents the reported expression contrast on a base-2 logarithmic scale.
+
+A positive log2FC indicates higher expression in the numerator group of the original study's contrast.
+
+The exact group direction must be verified against the source paper before describing positive values as HT-upregulated.
+
+The q-value represents a multiple-testing-adjusted p-value. Values below 0.05 are commonly considered statistically significant.
 
 ## 3. Project Objectives
 
-1. Organize published bulk thyroid RNA-seq supplementary data.
-2. Compare anti-score and pro-score distributions between HT and non-HT samples.
-3. Evaluate the association between anti-score and pro-score.
-4. Extract published differential-expression statistics for five PANoptosis-related candidate genes.
-5. Visualize the reported log2 fold changes.
-6. Document the results and limitations in a reproducible project structure.
+The main objectives were:
 
-## 4. Data Sources
+1. Organize and describe the available published thyroid transcriptomic data.
+2. Characterize the HT and non-HT sample groups.
+3. Compare anti-score and pro-score distributions between HT and control samples.
+4. Evaluate the association between anti-score and pro-score using Spearman correlation.
+5. Extract published differential-expression statistics for five PANoptosis-related candidate genes.
+6. Visualize immune-score patterns and candidate-gene expression statistics.
+7. Establish a reproducible R-based secondary-analysis workflow.
+8. Document methodological limitations and data provenance.
 
-The project uses data associated with:
+## 4. Data Sources and Study Cohort
 
-- HRA001684: thyroid bulk RNA-seq dataset.
-- Official HRA sample metadata.
-- Published supplementary immune-score data.
-- Published supplementary bulk-expression and differential-expression results.
+### 4.1 Main Study
 
-The official bulk sample metadata prepared for the project contains:
+The project used the HRA001684 thyroid transcriptomic study and supplementary materials from the original publication.
 
-| Group | Number of samples |
-|---|---:|
-| Hashimoto thyroiditis (HT) | 16 |
-| Non-HT controls | 50 |
-| Total | 66 |
+**Main publication:**
 
-The supplementary expression workbook contains 28,029 gene rows and 66 sample-expression columns.
+Zhang QY et al. (2022). Lymphocyte infiltration and thyrocyte destruction are driven by stromal and immune cell components in Hashimoto's thyroiditis. *Nature Communications*, 13, 775.
+
+DOI: https://doi.org/10.1038/s41467-022-28120-2
+
+### 4.2 Bulk Sample Cohort
+
+The official sample metadata contained 66 bulk thyroid samples.
+
+| Group                 | Number of samples |
+| --------------------- | ----------------- |
+| Hashimoto thyroiditis | 16                |
+| Non-HT controls       | 50                |
+| **Total**             | **66**            |
+
+The official metadata was obtained from the HRA001684 study records.
+
+### 4.3 Published Supplementary Expression Data
+
+The supplementary bulk-expression workbook contained:
+
+- 28,029 gene rows.
+- 66 sample-expression columns.
+- Published log2FC values.
+- Published p-values.
+- Published q-values.
+
+The expression-value scale was not independently established as raw integer counts, TPM, or FPKM.
+
+Therefore, the supplementary expression table was not treated as a raw count matrix.
+
+### 4.4 Sample Metadata Discrepancy
+
+The supplementary sample-characteristics sheet contained 65 entries:
+
+- 16 HT samples.
+- 49 non-HT samples.
+
+Sample TT98N appeared among the 66 expression columns but was absent from the corresponding 65-row sample-characteristics sheet.
+
+Its group was therefore left unassigned in the supplementary metadata.
+
+TT98N must not be silently classified as HT or control. Its annotation should be reconciled against the official sample and run records before sample-level reanalysis.
+
+### 4.5 Immune-Score Data
+
+The supplied immune-score dataset was joined to the official sample metadata.
+
+The resulting dataset contained:
+
+- 50 controls.
+- 16 HT samples.
+- 66 total samples.
+
+The immune-score results in this report refer to this joined dataset.
 
 ## 5. Methods
 
-### 5.1 Immune-score analysis
+### 5.1 Data Organization
 
-The following statistical methods were used:
+The project organized the available study metadata, supplementary expression data, immune-score values, and candidate-gene statistics.
 
-- Wilcoxon rank-sum test for group comparisons.
-- Benjamini-Hochberg adjustment for multiple testing.
-- Spearman rank correlation for the association between anti-score and pro-score.
-- Median and interquartile range (IQR) for descriptive summaries.
+Data sources were retained separately to preserve their original provenance.
 
-### 5.2 PANoptosis candidate-gene analysis
+### 5.2 Immune-Score Statistical Analysis
 
-Five candidate genes were extracted from the published differential-expression results:
+Group differences in anti-score and pro-score were assessed using the Wilcoxon rank-sum test.
 
-AIM2, ZBP1, NLRP6, MLKL, and FAS.
+The two group-comparison p-values were adjusted using the Benjamini–Hochberg procedure.
 
-The following published statistics were examined:
+Spearman rank correlation was used to assess the association between anti-score and pro-score.
 
-- log2 fold change (log2FC)
-- p-value
-- adjusted p-value (q-value)
+Group medians and interquartile ranges (IQRs) were calculated descriptively.
 
-A q-value below 0.05 was considered statistically significant.
+The original methodological definitions of anti-score and pro-score have not yet been verified. Therefore, the scores are interpreted according to their supplied labels rather than as direct measurements of cell abundance or pathway activity.
 
-The expression values in the supplementary workbook were not independently verified as raw integer counts. Therefore, they were not treated as raw counts and were not used as input for DESeq2.
+### 5.3 PANoptosis Candidate-Gene Analysis
+
+Five candidate genes were selected from the published differential-expression results:
+
+- AIM2
+- ZBP1
+- NLRP6
+- MLKL
+- FAS
+
+Their reported log2FC, p-value, and q-value were extracted from the supplementary bulk-expression table.
+
+The values were not recalculated from raw integer counts.
+
+DESeq2 was therefore not applied to this published expression table.
+
+The five genes represent a focused candidate panel, not an exhaustive PANoptosis gene signature.
+
+### 5.4 Reproducible R Pipeline
+
+The project includes the following main analysis script:
+
+```
+run_pipeline.R
+```
+
+The pipeline was successfully executed on December 20, 2026.
+
+The execution output confirmed:
+
+- Analysis completed successfully.
+- Published expression statistics were reused.
+- DESeq2 was not run.
+- Immune-score analyses used the supplied score values.
+
+The latest analysis outputs are intended to be stored in:
+
+```
+results/secondary_analysis/
+```
 
 ## 6. Results
 
-### 6.1 Immune-score comparison
+### 6.1 Immune-Score Comparison
 
-The immune-score analysis included 66 samples:
+The immune-score analysis included 50 control samples and 16 HT samples.
 
-- 50 non-HT controls
-- 16 HT samples
+#### 6.1.1 Descriptive Statistics
 
-#### Anti-score
+| Group   | n    | Anti median | Anti Q1 | Anti Q3 | Pro median | Pro Q1 | Pro Q3 |
+| ------- | ---- | ----------- | ------- | ------- | ---------- | ------ | ------ |
+| Control | 50   | -2.94       | -3.23   | -2.28   | 2.11       | 1.68   | 2.58   |
+| HT      | 16   | -4.19       | -5.10   | -3.72   | 2.11       | 1.66   | 2.53   |
 
-| Group | Median | Q1 | Q3 |
-|---|---:|---:|---:|
-| Control | -2.94 | -3.23 | -2.28 |
-| HT | -4.19 | -5.10 | -3.72 |
+#### 6.1.2 Anti-Score Comparison
 
-Wilcoxon test:
+The Wilcoxon rank-sum test showed a statistically significant difference in anti-score distributions between HT and control samples.
 
 - W = 700
-- p-value = 7.419e-06
-- BH-adjusted p-value = 1.4838e-05
+- Raw p-value = 7.419 × 10⁻⁶
+- BH-adjusted p-value = 1.4838 × 10⁻⁵
 
-The anti-score distributions differed significantly between groups. The HT group had a lower descriptive median.
+The HT group had a lower descriptive median anti-score (-4.19) compared with controls (-2.94).
 
-#### Pro-score
+**Figure 1. Anti-score by group**
 
-| Group | Median | Q1 | Q3 |
-|---|---:|---:|---:|
-| Control | 2.11 | 1.68 | 2.58 |
-| HT | 2.11 | 1.66 | 2.53 |
 
-Wilcoxon test:
+
+![Anti-score by group](results/initial_report/01_anti_score_by_group.png)
+
+**Figure 1.** Comparison of anti-scores between HT and control samples.
+
+#### 6.1.3 Pro-Score Comparison
+
+The pro-score comparison did not show a statistically significant group difference.
 
 - W = 398
-- p-value = 0.9821
+- Raw p-value = 0.9821
 - BH-adjusted p-value = 0.9821
 
-No statistically significant group difference was detected for the pro-score.
+The descriptive median pro-score was 2.11 in both groups.
 
-#### Correlation between scores
+**Figure 2. Pro-score by group**
 
-Spearman correlation:
 
-- rho = -0.39117
+
+![Pro-score by group](results/initial_report/02_pro_score_by_group.png)
+
+**Figure 2.** Comparison of pro-scores between HT and control samples.
+
+#### 6.1.4 Correlation Between Anti-Score and Pro-Score
+
+Spearman correlation showed a moderate negative association between the two scores.
+
+- Spearman rho = -0.39117
 - p-value = 0.001262
 
-This indicates a moderate negative monotonic association between the two scores. It does not establish causality.
+This indicates that samples with higher values of one score tended to have lower values of the other score.
 
-### 6.2 PANoptosis candidate genes
+**Figure 3. Anti-score and Pro-score correlation**
 
-The following results were extracted from the published supplementary differential-expression table.
 
-| Gene | log2FC | p-value | q-value |
-|---|---:|---:|---:|
-| ZBP1 | 4.090449 | 6.50e-17 | 7.28e-15 |
-| MLKL | 1.484765 | 5.24e-14 | 2.31e-12 |
-| NLRP6 | 3.791783 | 6.02e-13 | 2.05e-11 |
-| AIM2 | 5.415836 | 5.76e-11 | 1.24e-09 |
-| FAS | 1.144165 | 3.91e-08 | 4.44e-07 |
 
-All five candidate genes had q-values below 0.05 in the published results table.
+![Anti-score and Pro-score correlation](results/initial_report/03_score_correlation.png)
+
+**Figure 3.** Spearman correlation between anti-score and pro-score.
+
+#### 6.1.5 Score Distributions
+
+The distribution plots provide an additional overview of the immune-score patterns across the study groups.
+
+**Figure 4. Immune-score distributions**
+
+
+
+![Score distributions](results/initial_report/04_score_distributions.png)
+
+**Figure 4.** Distribution of immune scores across the study groups.
+
+### 6.2 PANoptosis Candidate-Gene Results
+
+The published differential-expression statistics for the five selected genes are presented below.
+
+| Gene  | Reported log2FC | p-value      | q-value      |
+| ----- | --------------- | ------------ | ------------ |
+| ZBP1  | 4.090449        | 6.50 × 10⁻¹⁷ | 7.28 × 10⁻¹⁵ |
+| MLKL  | 1.484765        | 5.24 × 10⁻¹⁴ | 2.31 × 10⁻¹² |
+| NLRP6 | 3.791783        | 6.02 × 10⁻¹³ | 2.05 × 10⁻¹¹ |
+| AIM2  | 5.415836        | 5.76 × 10⁻¹¹ | 1.24 × 10⁻⁹  |
+| FAS   | 1.144165        | 3.91 × 10⁻⁸  | 4.44 × 10⁻⁷  |
+
+All five candidate genes had q-values below 0.05 in the published differential-results table.
 
 Key observations:
 
-- AIM2 had the largest reported log2FC.
-- ZBP1 had the smallest q-value.
-- All five genes had positive reported log2FC values.
+- AIM2 had the largest reported log2FC (approximately 5.42).
+- ZBP1 had the smallest q-value (7.28 × 10⁻¹⁵).
+- The largest reported effect estimate was not necessarily the most statistically significant result.
 
-The exact biological direction of the contrast must be confirmed from the original publication before describing these genes as specifically upregulated in HT.
+**Figure 5. PANoptosis candidate genes**
 
-### 6.3 Visualization
 
-The following figure was generated:
 
-`PANoptosis_candidate_genes.png`
+![PANoptosis candidate genes](PANoptosis_candidate_genes.png)
 
-It displays the reported log2 fold changes for the five selected candidate genes.
+**Figure 5.** Reported log2 fold changes for the five selected PANoptosis candidate genes.
 
-## 7. Interpretation
+### 6.3 Interpretation of Candidate-Gene Results
 
-The immune-score results indicate a statistically significant difference in anti-score distributions between HT and non-HT samples. No significant difference was detected for the pro-score.
+The five selected genes showed statistically significant reported differential expression in the published supplementary table.
 
-The five selected PANoptosis-related candidate genes showed statistically significant reported differential-expression results in the published supplementary table.
+These findings support prioritizing the genes for further investigation.
 
-These observations support further investigation of immune-related transcriptional patterns and PANoptosis candidate genes in Hashimoto thyroiditis.
+However, transcript-level differences alone do not demonstrate:
 
-Nevertheless, transcript-level differences alone cannot establish functional PANoptosis activation. Additional pathway, protein-level, and experimental validation would be needed.
+- PANoptosis activation.
+- Inflammasome assembly.
+- Caspase activation.
+- MLKL phosphorylation.
+- Actual regulated cell death.
 
-## 8. Limitations and Quality Control
+The exact direction of the original study's differential-expression contrast must also be verified before interpreting positive log2FC values specifically as HT-upregulated expression.
 
-1. This is a secondary analysis of published supplementary data, not an independent raw FASTQ processing pipeline.
-2. The expression-value scale in the supplementary workbook was not independently confirmed as raw counts, TPM, or FPKM.
-3. DESeq2 was not applied to the supplementary expression values.
-4. The supplementary sample-characteristics sheet contains 65 records, whereas the expression table contains 66 sample columns.
-5. Sample TT98N is present in the expression table but absent from the corresponding 65-row sample-characteristics sheet. Its group has therefore been left unassigned.
-6. The exact direction of the original differential-expression contrast should be checked against the source publication.
-7. The five selected genes represent a focused candidate panel, not a comprehensive PANoptosis gene signature.
-8. Bulk RNA-seq cannot independently distinguish changes in cell abundance from changes in gene expression within individual cells.
-9. Immune-score interpretation depends on the definitions and methods provided by the original score-generating study.
+## 7. Overall Interpretation
 
-## 9. Project Files
+The immune-score analysis identified a statistically significant difference in anti-score distributions between HT and non-HT samples.
 
-Important outputs include:
+No statistically significant group difference was detected for pro-score.
 
-| File | Description |
-|---|---|
-| `input/metadata.csv` | Official sample metadata |
-| `input/supplementary/immune_scores.csv` | Published immune-score data |
-| `input/supplementary/immune_scores_with_metadata.csv` | Immune scores joined with sample metadata |
-| `input/supplementary/original_study/bulk_expression_with_stats.csv` | Published supplementary expression and statistics |
-| `input/supplementary/original_study/bulk_sample_metadata.csv` | Supplementary sample characteristics |
-| `input/supplementary/original_study/PANoptosis_candidate_genes.csv` | Five candidate genes |
-| `input/supplementary/original_study/PANoptosis_final_results.csv` | Final candidate-gene results |
-| `PANoptosis_candidate_genes.png` | Candidate-gene visualization |
-| `Hashimoto_PANoptosis_Final_Report.docx` | Final project report |
+A moderate negative association was observed between anti-score and pro-score.
 
-Note: The actual location of each output depends on where it was saved during the analysis.
+The five selected PANoptosis-related genes showed statistically significant reported differential-expression results in the original supplementary table.
 
-## 10. Conclusion
+Together, these findings provide a basis for prioritizing immune-related patterns and candidate genes for further investigation in Hashimoto thyroiditis.
 
-This project integrates published thyroid bulk RNA-seq supplementary results with immune-score data to investigate immune-related patterns and selected PANoptosis candidate genes in Hashimoto thyroiditis.
+However, the findings do not establish causality or independently demonstrate PANoptosis activation.
 
-The anti-score differed significantly between HT and non-HT samples, while the pro-score did not show a significant group difference.
+## 8. Limitations and Quality-Control Notes
 
-Five selected candidate genes (AIM2, ZBP1, NLRP6, MLKL, and FAS) showed positive reported log2FC values and statistically significant q-values in the published differential-expression table.
+The following limitations should be considered when interpreting the results:
 
-These findings provide a basis for further investigation but do not independently demonstrate PANoptosis activation.
+1. This project is a secondary analysis of published supplementary data, not an independent FASTQ-to-count analysis.
+2. The expression-value scale in the supplementary workbook was not verified as raw integer counts.
+3. DESeq2 was not applied to the published expression table.
+4. TT98N appears in the expression columns but is absent from the corresponding 65-row sample-characteristics sheet.
+5. The group assignment of TT98N remains unresolved in the supplementary metadata.
+6. The original differential-expression contrast direction should be verified before labeling positive log2FC values as HT-upregulated.
+7. The five-gene panel is a focused candidate set rather than a comprehensive PANoptosis signature.
+8. Bulk tissue expression is influenced by tissue composition and cannot independently distinguish changes in cell proportions from cell-intrinsic transcriptional changes.
+9. The original methodological definitions of anti-score and pro-score require verification before assigning precise biological interpretations.
+10. Statistical significance does not independently establish a biological mechanism.
 
-## 11. Suggested CV Description
+## 9. Conclusion
 
-**Project:** Secondary Analysis of Published Bulk RNA-seq and Immune-Score Data to Prioritize PANoptosis-Related Candidate Genes in Hashimoto Thyroiditis.
+This project assembled published bulk thyroid transcriptomic and immune-score supplementary data to investigate immune-related patterns and prioritize PANoptosis-related candidate genes in Hashimoto thyroiditis.
 
-**Methods:** R, bulk transcriptomic data analysis, Wilcoxon rank-sum testing, Benjamini-Hochberg correction, Spearman correlation, differential-expression result interpretation, data visualization, and reproducible reporting.
+The anti-score distribution differed significantly between HT and control samples, while the pro-score did not show a statistically significant group difference.
 
-**Important distinction:** The project is a secondary analysis of published supplementary data, not an independent FASTQ-to-count RNA-seq workflow.
+Five selected PANoptosis-related candidate genes — AIM2, ZBP1, NLRP6, MLKL, and FAS — had positive reported log2FC values and q-values below 0.05 in the published differential-expression table.
 
-## 12. Recommended Future Work
+The reproducible R pipeline was successfully executed.
 
-- Verify the original differential-expression contrast and sample annotations.
-- Resolve the missing TT98N sample metadata.
-- Perform pathway enrichment analysis using a verified gene-level results table.
-- Validate candidate genes in an independent dataset.
-- Investigate cell-type-specific expression patterns.
-- Explore protein-level evidence for PANoptosis-related mechanisms.
+These findings nominate candidate genes and immune-score patterns for further research but do not independently prove PANoptosis activation.
 
----
+## 10. Reproducibility and Project Structure
 
-**Project status:** Secondary data analysis and candidate-gene review completed. Further validation and metadata reconciliation remain necessary before making mechanistic conclusions.
-## Reproducible secondary analysis
+The project contains the following important files and directories:
 
-This project uses published supplementary differential-expression statistics and supplied immune-score data for secondary analysis. It does not claim to reprocess raw FASTQ files or independently run DESeq2 on raw counts.
+| File or directory                                            | Description                                             |
+| ------------------------------------------------------------ | ------------------------------------------------------- |
+| `run_pipeline.R`                                             | Reproducible R analysis script                          |
+| `config/config.yml`                                          | Project configuration                                   |
+| `input/HRA001684.xlsx`                                       | Official study metadata                                 |
+| `input/metadata.csv`                                         | Prepared bulk sample metadata                           |
+| `input/supplementary/immune_scores.csv`                      | Supplied immune-score data                              |
+| `input/supplementary/immune_scores_with_metadata.csv`        | Immune scores joined to official metadata               |
+| `input/supplementary/original_study/bulk_expression_with_stats.csv` | Published expression values and differential statistics |
+| `input/supplementary/original_study/bulk_sample_metadata.csv` | Supplementary sample characteristics                    |
+| `input/supplementary/original_study/PANoptosis_candidate_genes.csv` | Extracted candidate-gene subset                         |
+| `PANoptosis_final_results.csv`                               | Final five-gene results table                           |
+| `PANoptosis_candidate_genes.png`                             | PANoptosis candidate-gene chart                         |
+| `results/initial_report/`                                    | Initial immune-score figures and report                 |
+| `results/secondary_analysis/`                                | Latest secondary-analysis outputs                       |
+| `README.md`                                                  | Project overview                                        |
+| `REFERENCES.md`                                              | Bibliographic references                                |
 
-The reproducible script is `run_pipeline.R`. It extracts the selected PANoptosis candidate genes from the published results, creates a candidate-gene plot, summarizes the supplied anti/pro immune scores, performs Wilcoxon tests, and calculates Spearman correlation.
+### Pipeline Execution
 
-The expression fold-change direction should be interpreted according to the original publication's contrast definition. The score definitions and biological interpretation should follow the original study's methods.
+The pipeline was successfully executed on December 20, 2026.
 
-Large source files excluded by `.gitignore` must be obtained from the cited publication and placed in their documented input locations before running the pipeline.
+Execution messages confirmed that published expression statistics were reused and DESeq2 was not run.
 
----
+The complete set of output files should be checked in `results/secondary_analysis/` before public release.
 
-## Author
+## 11. References
 
-**Amin Mosallanejad**  
-Independent Researcher | Bioinformatics | Data Science
-
-### Research Interests
-Bioinformatics, Computational Biology, Transcriptomics,
-RNA-seq Analysis, Single-cell Analysis, and Machine Learning.
-
-### Profiles
-- GitHub: https://github.com/AminMosallanejad339
-- LinkedIn: https://www.linkedin.com/in/amin-mosallanejad
-- Portfolio: https://aminmosallanejad339.github.io
-
-### Status: Work in progress (secondary analysis)
-
-Known issues:
-
-- TT98N group assignment unresolved (see report §4.4)
-- Direction of original DE contrast pending verification
-- Sensitivity analysis excluding TT98N not yet performed
+1. Zhang QY, Ye XP, Zhou Z, Zhu CF, Li R, Fang Y, Zhang RJ, Li L, Liu W, Wang Z, Song SY, Lu SY, Zhao SX, Lin JN, Song HD. (2022). Lymphocyte infiltration and thyrocyte destruction are driven by stromal and immune cell components in Hashimoto's thyroiditis. *Nature Communications*, 13, 775. https://doi.org/10.1038/s41467-022-28120-2
+2. Wang Y, Kanneganti TD. (2021). From pyroptosis, apoptosis and necroptosis to PANoptosis: A mechanistic compendium of programmed cell death pathways. *Computational and Structural Biotechnology Journal*, 19, 4641–4657. https://doi.org/10.1016/j.csbj.2021.07.038
+3. Sun X, Yang Y, Meng X, Li J, Liu X, Liu H. (2024). PANoptosis: Mechanisms, biology, and role in disease. *Immunological Reviews*, 321(1), 246–262. https://doi.org/10.1111/imr.13279
+4. National Genomics Data Center. GSA-Human: HRA001684. BioProject: PRJCA007562. https://ngdc.cncb.ac.cn/gsa-human/browse/HRA001684
+5. Benjamini Y, Hochberg Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society: Series B*, 57(1), 289–300.
 
