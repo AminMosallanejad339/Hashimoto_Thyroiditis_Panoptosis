@@ -1,9 +1,18 @@
 cff-version: 1.2.0
-message: "If you use this project, please cite it as follows."
-authors:
-  - family-names: "Mosallanejad"
-    given-names: "Amin"
-title: "Hashimoto Thyroiditis and PANoptosis: Secondary Bioinformatics Analysis"
+message: "If you use this project, please cite it using the metadata in this file and cite the original study."
+title: "Secondary Analysis of Bulk RNA-seq Data and PANoptosis Candidate Genes in Hashimoto Thyroiditis"
 type: software
-abstract: "A reproducible secondary analysis of publicly available Hashimoto thyroiditis transcriptomic supplementary data and immune scores."
-repository-code: "https://github.com/AminMosallanejad339"
+authors:
+  - family-names: Mosallanejad
+    given-names: Amin
+    email: mosallanejadamin1400@gmail.com
+license: MIT
+repository-code: "https://github.com/AminMosallanejad339/Hashimoto_Thyroiditis_Panoptosis"
+keywords:
+  - Hashimoto thyroiditis
+  - PANoptosis
+  - bulk RNA-seq
+  - immune scores
+  - secondary analysis
+  - R
+abstract: "A reproducible secondary analysis of published Hashimoto thyroiditis bulk transcriptomic supplementary data and immune-score measurements. Published differential-expression statistics are reused rather than recalculated from supplementary expression values treated as raw counts; candidate-gene expression alone is not evidence of PANoptosis activation."
